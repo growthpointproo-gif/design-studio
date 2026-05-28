@@ -310,7 +310,7 @@
       color: var(--muted); border-top: 0 solid var(--border);
     }
     .faq-item.open .faq-a {
-      max-height: 200px; padding: 1rem 1.5rem;
+      max-height: 500px; padding: 1rem 1.5rem;
       border-top: 2px solid var(--border);
     }
     .faq-chevron {
@@ -370,13 +370,13 @@
       <span class="logo-name">Ала-Арча Экспресс</span>
     </div>
     <nav id="main-nav">
-      <button onclick="scrollTo('how-it-works')">Как это работает</button>
-      <button onclick="scrollTo('whats-included')">Что входит</button>
-      <button onclick="scrollTo('schedule')">Расписание</button>
-      <button onclick="scrollTo('pricing')">Цена</button>
-      <button onclick="scrollTo('contact')">Контакты</button>
+      <button onclick="goTo('how-it-works')">Как это работает</button>
+      <button onclick="goTo('whats-included')">Что входит</button>
+      <button onclick="goTo('schedule')">Расписание</button>
+      <button onclick="goTo('pricing')">Цена</button>
+      <button onclick="goTo('contact')">Контакты</button>
     </nav>
-    <button class="btn-book" onclick="scrollTo('pricing')">Забронировать место</button>
+    <button class="btn-book" onclick="goTo('pricing')">Забронировать место</button>
   </div>
 </header>
 
@@ -387,8 +387,8 @@
     <h1>В заповедник Ала-Арча&nbsp;— с комфортом и без очередей</h1>
     <p>Прямой экспресс-автобус от ТРЦ Ала-Арча. Вход, проезд и фуникулёр&nbsp;— всё в одном билете.</p>
     <div class="hero-btns">
-      <button class="btn-primary" onclick="scrollTo('pricing')">Забронировать место</button>
-      <button class="btn-outline" onclick="scrollTo('how-it-works')">Как это работает</button>
+      <button class="btn-primary" onclick="goTo('pricing')">Забронировать место</button>
+      <button class="btn-outline" onclick="goTo('how-it-works')">Как это работает</button>
     </div>
     <div class="hero-stats">
       <div class="stat-card"><div class="num">19</div><div class="label">сидячих мест</div></div>
@@ -722,17 +722,21 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <button class="btn-book" onclick="scrollTo('pricing')">Забронировать место</button>
+      <button class="btn-book" onclick="goTo('pricing')">Забронировать место</button>
       <p class="footer-copy">© 2026 Ала-Арча Экспресс. Все права защищены.</p>
     </div>
   </div>
 </footer>
 
 <script>
-  // ===== SMOOTH SCROLL =====
-  function scrollTo(id) {
+  // ===== SMOOTH SCROLL with header offset =====
+  function goTo(id) {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (!el) return;
+    const header = document.querySelector('header');
+    const offset = header ? header.offsetHeight : 0;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - offset - 8;
+    window.scrollTo({ top: top, behavior: 'smooth' });
   }
 
   // ===== FAQ ACCORDION =====
